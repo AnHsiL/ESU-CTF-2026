@@ -67,10 +67,12 @@ print(f"{secret=}")
 	g = point_to_field(G)
 	c = point_to_field(C)
    ```
+   
 1.  解 $g^m ≡ c\; (mod \;p)$ : 參考 [[baby_dlp]] 用離散對數解出共同金鑰 
-   ```python
-   m = int(discrete_log(p, c, g)).to_bytes(16, "big")
-   ```
+	   ```python
+	   m = int(discrete_log(p, c, g)).to_bytes(16, "big")
+	   ```
+   
 2. 得到 key 後解密
    ```python
    enc = long_to_bytes(secret, 16)
