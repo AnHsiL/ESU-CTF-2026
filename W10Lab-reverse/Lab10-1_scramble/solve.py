@@ -24,7 +24,6 @@ for i, actions in enumerate(byte_actions):
         elif op == 'lsh':
             x = x << value
 
-    # s.add(x == BitVecVal(result[i] & 0xffffffff, WIDTH))
     s.add(x == res)
 
 
