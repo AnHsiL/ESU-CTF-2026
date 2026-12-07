@@ -42,11 +42,27 @@ $$y^2=x^3+ax+b \pmod p$$
 
 ---
 ## 解題
-1. 觀察題目：
+1. 觀察題目，題目把共同金鑰用 sha256 雜湊後，與 FLAG xor 來加密，並且公開 kirby 和 system 的公鑰：
    ```python
    print(f">> Kirby: {kirby_public.xy()}")
 	print(f">> System: {system_public.xy()}")
    ```
-   題目公開 kirby 和 system 的公鑰
-2. flag = ``
+    -> 可以嘗試解離散對數：找出 System 私鑰，使得 System 私鑰 * G =System 公鑰
+    > 也可以反過來找 Kirby 私鑰
+    
+2. 先把公開的座標轉到曲線上，再解離散對數
+   ```python
+   Kirby_pub = E(758959419335830375195380373138541878, 1519088632765340280491220856568511255)
+	System_pub = E(2092611384277986804207595009723692543, 1074363320747067198658898006283242194)
+	
+	system_pri = G.discrete_log(System_pub)   
+   ```
+3. 算共同金鑰並解密
+   ```python
+   key = GF(p)(system_pri) * Kirby_pub.xy()[0]  # 先轉 GF(p) 裡的元素再算共同金鑰
+	key = sha256(str(key).encode()).digest()
+	ct = bytes.fromhex("262b810a9674462059433c94274c0196e2c97b9ce6b1495461dacff50d786e76")
+	print(xor(key, ct))
+   ```
+4. flag = `NCKUCTF{chummy==kirby}`
    
