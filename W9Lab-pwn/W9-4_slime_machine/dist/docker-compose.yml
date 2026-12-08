@@ -1,0 +1,11 @@
+name: pwn-slime-machine
+
+services:
+  pwn-slime-machine:
+    build: ./
+    restart: unless-stopped
+    volumes:
+      - ./share:/home/chal:ro
+      - ./xinetd:/etc/xinetd.d/chal:ro
+    ports:
+      - 62000:62000
