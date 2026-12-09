@@ -128,7 +128,7 @@ void gift(){
      > `pwn-slime-machine-revenge` 可以在 `./dist/docker-compose.yml` 中得知
    
 	   ```bash
-	   docker compose exec -u root pwn-slime-machine-revenge bash
+	   sudo docker compose exec -u root pwn-slime-machine-revenge bash
 	   ```
 	   安裝 python3/pwntools
 	   ```bash	
