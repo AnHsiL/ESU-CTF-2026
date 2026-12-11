@@ -1,0 +1,10 @@
+Prepare:
+
+./pwnbox.sh build
+./pwnbox.sh start
+
+
+
+Shell:
+
+./pwnbox.sh shell
