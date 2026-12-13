@@ -141,7 +141,8 @@ pwndbg[^1] 常用指令
 - `x/[number][g][s/i/x] <address>`：用不同的格式印出 address 上指定大小的資料
 - `disass <func>`：印指定的 `<func>` 的 assembly 
 - `ctx`：整理 screen
-- `tele <addr>`：
+- `tele <addr>`
+- `shell clear`：清空畫面
 
 
 
