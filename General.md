@@ -36,13 +36,13 @@
 ### 可選安裝
 #### vim
 ```bash
-apt update && apt install vim
+apt update && apt install vim -y
 ```
 - 保存離開：`wq`
 - 強制離開：`qa!`
 #### GDB
 ```bash
-apt update && apt install gdb
+apt update && apt install gdb -y
 ```
 #### seccomp-tools
 ```bash
@@ -61,7 +61,11 @@ seccomp-tools dump -c "<檔案名稱> < /tmp/input.bin"
 ```
 
 # tmux
-1. 開新會話
+1. 安裝
+   ```bash
+   apt update && apt install tmux -y
+   ```
+2. 開新會話
    ```bash
    tmux new -s <名稱>
    ```
@@ -69,9 +73,9 @@ seccomp-tools dump -c "<檔案名稱> < /tmp/input.bin"
    ```bash
    tmux new -d -s <名稱>
    ```
-2. 列出所有會話：`tmux ls`
-3. 暫時離開：`Ctrl + b`後按 `d` （分頁也一樣）
-4. 重新接回
+3. 列出所有會話：`tmux ls`
+4. 暫時離開：`Ctrl + b`後按 `d` （分頁也一樣）
+5. 重新接回
    ```bash
    tmux a -t <名稱>
    ```
@@ -126,7 +130,12 @@ pwndbg[^1] 常用指令
 可以直接呼叫 `gdb <檔案>` 或在欲執行程式裡加上 `gdb.attach(r)` 
 >r 是 `process()` or `remote(HOST, PORT)`
 
-
+```
+apt install git -y
+git clone https://github.com/pwndbg/pwndbg
+cd pwndbg
+./setup.sh
+```
 #### 一般
 `q` ：離開 gdb
 #### 跑 binary
@@ -144,7 +153,10 @@ pwndbg[^1] 常用指令
 - `tele <addr>`
 - `shell clear`：清空畫面
 
-
+# VM
+```bash
+ssh <user name>@<vm ip addr>
+```
 
 
 
